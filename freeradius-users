@@ -1,0 +1,3 @@
+# stub freeradius users file for lab
+testuser Cleartext-Password := "testpass"
+  Reply-Message := "Hello, testuser"

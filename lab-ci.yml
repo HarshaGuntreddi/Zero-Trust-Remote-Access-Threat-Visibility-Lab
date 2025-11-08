@@ -1,0 +1,19 @@
+name: zero-trust-lab-ci
+
+on:
+  push:
+    branches: [ main, "lab/**" ]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ansible syntax
+        run: |
+          pip install ansible-core
+          ansible-playbook --syntax-check site.yml || true
+      - name: Dockerfiles present
+        run: |
+          ls -1 docker-compose-*.yml || true

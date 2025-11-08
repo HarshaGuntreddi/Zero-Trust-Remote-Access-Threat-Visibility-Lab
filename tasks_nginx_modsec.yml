@@ -1,0 +1,40 @@
+- name: install nginx + modsecurity (debian-ish)
+  apt:
+    name:
+      - nginx
+      - libnginx-mod-security
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: drop nginx reverse proxy with modsecurity
+  copy:
+    dest: /etc/nginx/conf.d/ztlab-waf.conf
+    content: |
+      server {
+        listen 80;
+        server_name lab-waf.local;
+
+        modsecurity on;
+        modsecurity_rules_file /etc/modsecurity/modsecurity.conf;
+
+        # mount owasp crs separately
+        # include /etc/modsecurity/crs/*.conf;
+
+        location / {
+          proxy_pass http://backend_app:8080;
+          proxy_set_header Host $host;
+          proxy_set_header X-Forwarded-For $remote_addr;
+        }
+      }
+
+- name: enable modsecurity detection-only baseline
+  lineinfile:
+    path: /etc/modsecurity/modsecurity.conf
+    regexp: '^SecRuleEngine'
+    line: 'SecRuleEngine On'
+  when: ansible_os_family == "Debian"
+
+- name: reload nginx
+  service:
+    name: nginx
+    state: reloaded

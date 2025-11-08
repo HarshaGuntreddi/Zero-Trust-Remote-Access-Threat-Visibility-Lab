@@ -1,0 +1,14 @@
+# freeradius dockerized, to keep host clean
+
+- name: drop radius compose
+  copy:
+    dest: /opt/ztlab/docker-compose-radius.yml
+    content: "{{ lookup('file', 'docker-compose-radius.yml') }}"
+  register: radius_compose
+
+- name: start radius
+  shell: |
+    cd /opt/ztlab
+    docker compose -f docker-compose-radius.yml up -d
+  args:
+    warn: false

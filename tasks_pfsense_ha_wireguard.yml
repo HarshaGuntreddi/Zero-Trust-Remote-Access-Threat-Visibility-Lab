@@ -1,0 +1,8 @@
+# sketch: assumes pfSense/OPNsense api package installed
+# not executed here, just shows intent
+
+- name: note
+  debug:
+    msg: "configure carp + pfsync + interfaces + rules manually or via api; this is a placeholder"
+
+# you could use uri module to push config to /api/v1/firewall, /api/v1/interface etc

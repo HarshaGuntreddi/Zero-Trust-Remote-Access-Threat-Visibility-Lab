@@ -1,0 +1,28 @@
+# main play for the lab
+# intentionally simple
+# run with: ansible-playbook -i inventory.ini site.yml
+
+- hosts: firewalls
+  gather_facts: no
+  tasks:
+    - import_tasks: tasks_pfsense_ha_wireguard.yml
+
+- hosts: waf
+  become: yes
+  tasks:
+    - import_tasks: tasks_nginx_modsec.yml
+
+- hosts: elk
+  become: yes
+  tasks:
+    - import_tasks: tasks_elk_stack.yml
+
+- hosts: sensors
+  become: yes
+  tasks:
+    - import_tasks: tasks_zeek_suricata.yml
+
+- hosts: vpn
+  become: yes
+  tasks:
+    - import_tasks: tasks_freeradius_totp.yml

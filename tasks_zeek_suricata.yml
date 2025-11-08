@@ -1,0 +1,14 @@
+# run zeek + suricata via docker next to traffic tap / span port
+
+- name: drop zeek+suricata compose
+  copy:
+    dest: /opt/ztlab/docker-compose-ids.yml
+    content: "{{ lookup('file', 'docker-compose-ids.yml') }}"
+  register: ids_compose
+
+- name: up ids stack
+  shell: |
+    cd /opt/ztlab
+    docker compose -f docker-compose-ids.yml up -d
+  args:
+    warn: false

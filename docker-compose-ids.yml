@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  zeek:
+    image: blacktop/zeek:latest
+    command: ["zeek", "-i", "eth1"]
+    network_mode: "host"
+    volumes:
+      - ./zeek-local.zeek:/usr/local/zeek/share/zeek/site/local.zeek:ro
+
+  suricata:
+    image: jasonish/suricata:latest
+    command: ["-i", "eth1", "-c", "/etc/suricata/suricata.yaml", "-D"]
+    network_mode: "host"
+    volumes:
+      - ./suricata.yaml:/etc/suricata/suricata.yaml:ro

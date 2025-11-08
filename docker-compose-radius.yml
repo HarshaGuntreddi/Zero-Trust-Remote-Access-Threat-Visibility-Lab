@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  freeradius:
+    image: freeradius/freeradius-server:latest
+    environment:
+      - RADIUS_CLIENT_NET=0.0.0.0/0
+    volumes:
+      - ./freeradius-users:/etc/freeradius/mods-config/files/authorize:ro
+    ports:
+      - "1812:1812/udp"
+      - "1813:1813/udp"

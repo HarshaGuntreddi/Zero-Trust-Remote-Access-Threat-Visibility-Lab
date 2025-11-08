@@ -1,0 +1,6 @@
+# minimal stub, not full suricata config
+# fill with real rules and af-packet config in real lab
+
+vars:
+  address-groups:
+    HOME_NET: "[192.168.0.0/16]"

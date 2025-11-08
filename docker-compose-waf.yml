@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  waf:
+    image: owasp/modsecurity-crs:nginx
+    ports:
+      - "8080:80"
+    environment:
+      - PROXY_PASS=http://backend:8080
+    volumes:
+      # mount your backend certs / configs
+      - ./waf-custom-rules.conf:/etc/nginx/modsec/custom-rules.conf:ro
+
+  backend:
+    image: nginx:stable-alpine
+    volumes:
+      - ./backend-index.html:/usr/share/nginx/html/index.html:ro

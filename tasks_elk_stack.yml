@@ -1,0 +1,14 @@
+# assumes docker / docker compose present
+
+- name: start elk and beats stack via compose
+  copy:
+    dest: /opt/ztlab/docker-compose-elk.yml
+    content: "{{ lookup('file', 'docker-compose-elk.yml') }}"
+  register: elk_compose
+
+- name: bring up elk
+  shell: |
+    cd /opt/ztlab
+    docker compose -f docker-compose-elk.yml up -d
+  args:
+    warn: false
